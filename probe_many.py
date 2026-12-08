@@ -8,7 +8,7 @@ import sys
 import time
 import uuid
 
-sys.path.insert(0, r"C:\Users\19260\proofmesh-doubao")
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
 import pm
 
 s = pm.session()
