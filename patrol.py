@@ -5,7 +5,7 @@
 On success writes claims/<node_id>.json with statement / template / imports / epoch.
 Doubao then reads that file, writes proofs/<node_id>.lean, and submit.py takes over.
 
-Stop: create C:\\Users\\19260\\proofmesh-doubao\\STOP
+Stop: create STOP in PROOFMESH_ROOT
 """
 from __future__ import annotations
 
@@ -15,6 +15,7 @@ import re
 import sys
 import time
 import uuid
+import os
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -25,7 +26,7 @@ import holes_watch as _hw  # noqa: E402
 ROOT = Path(__file__).parent
 STOP = ROOT / "STOP"
 SCAN_STAMP = ROOT / "scan_stamp.txt"
-DSH_LIVE = Path(r"C:\Users\19260\proofmesh-shared\dsh-live.md")
+DSH_LIVE = Path(os.environ.get("PROOFMESH_SHARED", str(Path.home() / "proofmesh-shared"))) / "dsh-live.md"
 DSH_SEEN = ROOT / "dsh_seen.txt"
 SCAN_GAP = 900   # 扫题库最少间隔 15 分钟：不按固定节拍反复刷
 
