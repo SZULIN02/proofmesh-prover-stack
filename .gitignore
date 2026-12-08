@@ -1,0 +1,15 @@
+# runtime state (never commit)
+state.json
+session.json
+session.*.json
+claims/
+proofs/
+results/
+logs/
+blocklist.json
+scan_stamp.txt
+dsh_seen.txt
+STOP
+.submit.lock
+*.tokens.txt
+__pycache__/
