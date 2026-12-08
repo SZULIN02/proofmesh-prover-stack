@@ -7,7 +7,7 @@ Every 30 s:
   2. if state.json has node_id -> MCP renew_lease
   3. write remaining seconds back into state.json
 
-Stop: create C:\\Users\\19260\\proofmesh-doubao\\STOP
+Stop: create STOP in PROOFMESH_ROOT
 """
 from __future__ import annotations
 
