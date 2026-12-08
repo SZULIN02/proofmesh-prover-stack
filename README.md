@@ -119,8 +119,16 @@ VERIFIED，而服务端其实没接。
 
 ## 快速开始
 
-1. 装 Python 3.10+，把 `pm.py` 顶部的 `ROOT` / `TOKEN_FILE` 改成自己的路径。
-   成员 token 单独存一个文件，**不要**写进任何提交物。
+所有路径都从环境变量读，不设就走默认值，代码里**没有任何**写死的家目录：
+
+| 变量 | 默认 | 用途 |
+|---|---|---|
+| `PROOFMESH_ROOT` | `~/proofmesh-doubao` | state / claims / proofs / logs 的家 |
+| `PROOFMESH_TOKEN_FILE` | `~/.proofmesh/stardust_token.txt` | 成员 token，单独存，**不要**进提交物 |
+| `PROOFMESH_SHARED` | `~/proofmesh-shared` | 多人共用看板目录 |
+| `PROOFMESH_PYTHON` | `python` | watchdog 拉起子进程用的解释器 |
+
+1. 装 Python 3.10+，按上表设好变量（不设就用默认）。
 2. `python keeper.py` 起心跳，确认 `logs/keeper.log` 出现 `heartbeat ok`。
 3. `python patrol.py` 起找题，`python submit.py` 起交卷。
 4. `pwsh -File watchdog.ps1` 保活上面三个。想停就在根目录建 `STOP`。
