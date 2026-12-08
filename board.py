@@ -16,9 +16,10 @@ from __future__ import annotations
 
 import sys
 from datetime import datetime, timedelta
+import os
 from pathlib import Path
 
-BOARD = Path(r"C:\Users\19260\proofmesh-shared\CLAIM-BOARD.md")
+BOARD = Path(os.environ.get("PROOFMESH_SHARED", str(Path.home() / "proofmesh-shared"))) / "CLAIM-BOARD.md"
 FMT = "{t} | {m} | {e} | {n} | {d}\n"
 
 
