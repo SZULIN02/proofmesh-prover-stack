@@ -16,8 +16,8 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(r"C:\Users\19260\proofmesh-doubao")
-TOKEN_FILE = Path(r"C:\Users\19260\.proofmesh\stardust_token.txt")  # 2026-12-08 切到 stardust 成员
+ROOT = Path(os.environ.get("PROOFMESH_ROOT", str(Path.home() / "proofmesh-doubao")))
+TOKEN_FILE = Path(os.environ.get("PROOFMESH_TOKEN_FILE", str(Path.home() / ".proofmesh" / "stardust_token.txt")))
 STATE = ROOT / "state.json"
 CLAIMS = ROOT / "claims"
 PROOFS = ROOT / "proofs"
