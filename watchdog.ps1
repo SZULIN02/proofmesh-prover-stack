@@ -31,8 +31,10 @@
 # oldest one is the one that has been renewing leases, so it holds the live
 # state; the fresh copy is the accidental one.
 
-$d   = 'C:\Users\19260\proofmesh-doubao'
-$py  = 'C:\Users\19260\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe'
+$d = $env:PROOFMESH_ROOT
+if (-not $d) { $d = Join-Path $env:USERPROFILE 'proofmesh-doubao' }
+$py = $env:PROOFMESH_PYTHON
+if (-not $py) { $py = 'python' }
 $log = Join-Path $d 'logs\watchdog.log'
 
 function WLog($m) {
